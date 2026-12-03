@@ -18,7 +18,12 @@ float Vector2D::dot(const Vector2D vec) const
     return x * vec.x + y * vec.y;
 }
 
-Vector2D Vector2D::cross() const
+float Vector2D::cross(const Vector2D vec) const
 {
-    return Vector2D();
+    return x * vec.y - y * vec.x;
+}
+
+std::string Vector2D::toString() const
+{
+    return "<" + std::to_string(x) + ">, <" + std::to_string(y) + ">";
 }

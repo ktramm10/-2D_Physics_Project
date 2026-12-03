@@ -1,3 +1,5 @@
+#include <string>
+
 class Vector2D {
     public:
     float x;
@@ -8,7 +10,8 @@ class Vector2D {
     float length() const;
     Vector2D normalize() const;
     float dot(const Vector2D vec) const;
-    Vector2D cross() const;
+    float cross(const Vector2D vec) const;
+    std::string toString() const;
 
     Vector2D& operator+=(const Vector2D& rhs) {
         x += rhs.x;
@@ -33,16 +36,16 @@ class Vector2D {
 
 };
 
-Vector2D operator+(Vector2D lhs, const Vector2D& rhs) {
+inline Vector2D operator+(Vector2D lhs, const Vector2D& rhs) {
     lhs += rhs;
     return lhs;
 }
 
-Vector2D operator-(Vector2D lhs, const Vector2D& rhs) {
+inline Vector2D operator-(Vector2D lhs, const Vector2D& rhs) {
     lhs -= rhs;
     return lhs;
 }
 
-Vector2D operator*(Vector2D& vec, float scalar) {
+inline Vector2D operator*(Vector2D& vec, float scalar) {
     return Vector2D(vec.x * scalar, vec.y * scalar);
 }
